@@ -1,0 +1,6 @@
+source,sequence,length,pI,charge_pH_7_4,charge_pH_6_0,charge_pH_5_0,mw_Da,aromaticity,instability_index,gravy_hydrophobicity
+boltzgen_rank1,AAA,3,5.57,-0.39,-0.02,0.03,231.25,0.0,6.67,1.8
+boltzgen_rank2,MLEEE,5,4.05,-3.71,-2.96,-1.99,649.71,0.0,138.4,-0.96
+adflip_rank1,GGG,3,5.53,-0.44,-0.03,0.03,189.17,0.0,88.93,-0.4
+adflip_rank2,EPAEE,5,4.05,-3.33,-2.88,-1.98,573.55,0.0,150.24,-2.06
+adcetris_ValCit_ref,VCIT,4,5.49,-0.5,-0.03,0.03,434.55,0.0,7.5,2.625

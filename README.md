@@ -1,72 +1,124 @@
-# Challenge 3: Design a Novel Linker Chemistry with in-silico proof points
+# Merck Challenge 3: BoltzGen-ADC
 
-## Background
+**Repository:** [github.com/Alirzeanoroozi/Merck-Challenge](https://github.com/Alirzeanoroozi/Merck-Challenge)
 
-Antibody-drug conjugates (ADCs) are targeted therapeutics that combine the precision of monoclonal antibodies (mAbs) with potent payloads. ADCs provide several strategic advantages:
+Structure-first computational pipeline for designing protease-cleavable peptide linkers between arbitrary antibodies and small-molecule payloads, using **BoltzGen**, **Boltz**, and **ADFLIP**.
 
-1. Enable targeted delivery to diseased tissues, improving the therapeutic index and reducing off-target toxicity.
-2. Allow use of highly potent payloads that would otherwise be too toxic systemically.
-3. Support modular, biomarker-driven patient selection approaches for precision medicine.
+## Challenge
 
-An ADC's performance depends on three integrated components:
+Design a novel ADC linker chemistry with *in silico* proof points. See [manuscripts/main.tex](manuscripts/main.tex) for the full write-up.
 
-- the antibody (tumor targeting),
-- the payload (bioactivity), and
-- the linker (connects payload to antibody).
+## Prerequisites
 
-Although the linker does not directly provide bioactivity or antigen selectivity, it strongly influences clinical performance. The linker governs plasma stability, pharmacokinetics, and conditional payload release at the tumor site.
+Clone and install these repositories **alongside** this project (sibling directories recommended):
 
-- Cleavable linkers release payload after internalization in response to tumor microenvironment cues (for example acidic pH, proteases, or reducing conditions).
-- Non-cleavable linkers rely on antibody degradation, which can lead to different pharmacology and potentially altered bystander effects.
+| Tool | Purpose | Install |
+|------|---------|---------|
+| [BoltzGen](https://github.com/HannesStark/boltzgen) | Generative linker peptide design | `pip install boltzgen` or clone + install |
+| [Boltz](https://github.com/jwohlwend/boltz) | Structure prediction (protease validation) | `pip install boltz` |
+| [ADFLIP](https://github.com/kyi2/ADFLIP) | All-atom inverse folding on final structures | clone + `pip install -r requirements.txt` |
 
-As ADC payloads diversify beyond traditional cytotoxins, there is growing demand for broader conjugation chemistries and trigger mechanisms. This diversification seeks to broaden therapeutic windows, overcome resistance, and enable combination strategies.
+Expected layout:
 
-## Problem Statement
+```
+Github/
+├── Merck/              # this repo
+├── boltzgen/           # or pip-installed
+├── boltz/              # or pip-installed
+└── ADFLIP/             # clone required; place ADFLIP_v1.pt in results/weights/
+```
 
-Many ADCs suffer from suboptimal drug properties (for example instability, aggregation, poor solubility) and pharmacology (narrow therapeutic windows, systemic toxicity, and insufficient tumor payload delivery). These issues are often driven by:
+**GPU** recommended for BoltzGen design. ADFLIP requires `pyg-lib` matching your PyTorch build:
 
-- premature payload release, or
-- insufficient release at the tumor site.
+```bash
+pip install pyg-lib -f https://data.pyg.org/whl/torch-2.12.0+cu130.html
+```
 
-Existing linker technologies often lack tunability across diverse antibody-payload combinations and do not adapt well to heterogeneous tumor environments.
+See [scripts/requirements-adflip.txt](scripts/requirements-adflip.txt) for ADFLIP runner dependencies.
 
-There is a critical need for next-generation linkers that provide:
+## Quick start
 
-- enhanced in vivo stability,
-- precise and tunable payload release, and
-- broader compatibility with non-traditional payload classes.
+### 1. BoltzGen — design linker peptides
 
-## Linker Design Objectives
+```bash
+# From Merck/ directory; YAML spec is in adc_brentuximab_linker_boltzgen_results/
+boltzgen check adc_brentuximab_linker_boltzgen_results/brentuximab_linker.yaml
+boltzgen run adc_brentuximab_linker_boltzgen_results/brentuximab_linker.yaml \
+  --output adc_brentuximab_linker_boltzgen_results \
+  --protocol peptide-anything \
+  --num_designs 10 \
+  --budget 2
+```
 
-Key objectives for linker design include:
+### 2. Fc filter — check linker does not contact constant region
 
-1. Balance circulation stability with efficient tumor- or cell-type-specific release.
-2. Preserve antibody binding and Fc functions.
-3. Develop tunable cleavage triggers.
-4. Improve aqueous solubility.
-5. Enable robust conjugation chemistries across diverse payload classes (including oligonucleotides and immunomodulators).
-6. Support scalable, cost-effective manufacturing with consistent quality.
-7. Enable rapid, reproducible production and broad therapeutic applicability across heterogeneous tumor environments.
+```bash
+python scripts/check_peptide_non_fv_binding.py \
+  --cif results/boltzgen/structures/rank1_brentuximab_linker_1.cif \
+  --peptide-chain C \
+  --antibody-chain A:1-117 \
+  --antibody-chain B:1-111
+```
 
-## Challenge Focus
+Pass = zero non-Fv contacts at 4.5 Å.
 
-Design a novel linker chemistry for ADCs and provide in-silico proof points that support its expected performance against the objectives above.
+### 3. ADFLIP — inverse fold peptides in final structures
 
-## Suggested Deliverable Structure
+```bash
+cd ../ADFLIP
+PYTHONPATH=$PWD:$PYTHONPATH python ../Merck/scripts/run_adflip_linker_peptides.py \
+  --inputs ../Merck/results/boltzgen/structures/rank1_brentuximab_linker_1.cif \
+           ../Merck/results/boltzgen/structures/rank2_brentuximab_linker_0.cif \
+  --out-csv ../Merck/results/adflip/adflip_peptide_sequences.csv
+```
 
-To keep submissions consistent and evaluation-ready, use the following sections:
+### 4. Boltz — validate peptide–cathepsin B complexes
 
-1. **Concept overview**  
-   Proposed linker architecture and rationale.
-2. **Mechanistic hypothesis**  
-   Intended stability and release mechanism (circulation vs tumor microenvironment).
-3. **In-silico evidence**  
-   Computational proof points (for example stability predictions, cleavage propensity, solubility/aggregation risk, PK-relevant properties, and compatibility with payload classes).
-4. **Comparative positioning**  
-   Expected advantages over traditional cleavable and non-cleavable linker approaches.
-5. **Translational and manufacturing considerations**  
-   Conjugation strategy, scalability, reproducibility, and potential development risks.
+```bash
+boltz predict protease/boltz_cathepsinB_MLEEE.yaml --out_dir protease/boltz_runs
+boltz predict protease/boltz_cathepsinB_AAA.yaml --out_dir protease/boltz_runs
+```
 
-## Source
+### 5. Peptide physicochemical properties
 
-Challenge description transcribed from `Screenshot from 2026-07-01 17-52-34.png`.
+```bash
+python scripts/peptide_property.py --out-csv results/peptide_properties.csv
+```
+
+## Results
+
+Curated outputs are in [`results/`](results/):
+
+```
+results/
+├── peptide_properties.csv          # GRAVY, pI, charge, instability index
+├── boltzgen/
+│   ├── structures/                 # Final ranked conjugate mmCIF files
+│   └── metrics/                    # BoltzGen filtering metrics (CSV)
+├── adflip/
+│   └── adflip_peptide_sequences.csv
+└── protease/
+    ├── structures/                 # Boltz-predicted cathepsin B + peptide CIFs
+    ├── confidence/                 # Per-model confidence JSON
+    └── boltz_protease_metrics.csv
+```
+
+Raw run artifacts remain in `adc_brentuximab_linker_boltzgen_results/` and `protease/boltz_runs/`.
+
+## Scripts
+
+| Script | Description |
+|--------|-------------|
+| `scripts/check_peptide_non_fv_binding.py` | Fc / non-Fv contact filter |
+| `scripts/run_adflip_linker_peptides.py` | ADFLIP inverse folding on linker peptides |
+| `scripts/peptide_property.py` | Physicochemical property table (BioPython) |
+
+## Manuscript
+
+LaTeX source: [manuscripts/main.tex](manuscripts/main.tex)
+
+## Challenge background
+
+Antibody-drug conjugates (ADCs) combine monoclonal antibodies with potent payloads. The **linker** governs plasma stability, pharmacokinetics, and conditional payload release. Peptide-based cleavable triggers (e.g., Val–Cit in Adcetris) are the clinical standard for lysosomal release.
+
+**Objectives:** circulation stability, tumor-specific release, Fc preservation, tunable cleavage, aqueous solubility, and broad payload compatibility.

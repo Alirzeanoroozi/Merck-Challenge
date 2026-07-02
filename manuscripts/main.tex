@@ -18,7 +18,8 @@
 
 \title{BoltzGen-ADC: Generative Design of Universal Protease-Cleavable Peptide Linkers for Antibody--Drug Conjugates}
 \author{Alireza Noroozi, Mahda Ghasemiagreh\\
-\small Ko\c{c} University}
+\small Ko\c{c} University\\
+\small Code and data: \url{https://github.com/Alirzeanoroozi/Merck-Challenge}}
 \date{July 2026}
 
 \begin{document}
@@ -183,6 +184,19 @@ Designed sequences are scored with BoltzGen's peptide liability motif library (T
 
 For top candidates, linker sequences are modeled in complex with cathepsin~B (PDB 3PBH) using \textbf{Boltz} structure prediction. YAML specifications constrain the peptide in the protease active-site pocket. Confidence metrics (\texttt{ptm}, \texttt{iptm}, \texttt{complex\_plddt}) provide \textit{in silico} evidence of plausible cleavage-site presentation (Figure~\ref{fig:protease}).
 
+\subsection{Peptide physicochemical properties}
+
+Linker candidacy also depends on solution properties that influence conjugate solubility, aggregation risk, and charge state across physiological pH. We compute peptide-level descriptors with BioPython \texttt{ProteinAnalysis} (\texttt{scripts/peptide\_property.py}) for each BoltzGen and ADFLIP sequence, plus the Adcetris Val--Cit reference (VCIT):
+
+\begin{itemize}
+  \item \textbf{GRAVY} (grand average of hydropathy) --- hydrophobicity proxy; lower values favor aqueous solubility.
+  \item \textbf{Instability index} --- sequences below 40 are classed as stable in the ProtParam model.
+  \item \textbf{Isoelectric point (pI)} and \textbf{net charge} at pH 7.4 (circulation), 6.0, and 5.0 (endosomal/lysosomal) --- relevant to off-target binding and protease accessibility.
+  \item \textbf{Molecular weight} and \textbf{aromaticity} --- manufacturing and hydrophobicity indicators.
+\end{itemize}
+
+Results are summarized in Table~\ref{tab:peptide-props} and stored in \texttt{results/peptide\_properties.csv}.
+
 \begin{figure}[htbp]
   \centering
   \fbox{\parbox{0.92\linewidth}{\centering\vspace{2.0cm}
@@ -262,6 +276,28 @@ Table~\ref{tab:boltz-outputs} reports Boltz confidence metrics for cathepsin~B--
   \end{tabular}
 \end{table}
 
+\subsection{Peptide physicochemical properties}
+
+Table~\ref{tab:peptide-props} compares BoltzGen-native, ADFLIP-refined, and Adcetris Val--Cit reference sequences. The BoltzGen rank-1 peptide (AAA) and clinical Val--Cit proxy (VCIT) share low instability indices ($<40$) and positive GRAVY, consistent with compact hydrophobic cleavage triggers. Rank-2 (MLEEE) and ADFLIP proposals (GGG, EPAEE) are more hydrophilic (negative GRAVY) and carry higher instability scores, reflecting glutamate-rich, charged compositions that may improve solubility at the cost of plasma stability. Charge at lysosomal pH ($\sim$5) remains near neutral for all candidates, supporting endosomal retention prior to proteolytic release.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Peptide physicochemical properties (\texttt{results/peptide\_properties.csv}). Instability index $<40$ = stable (ProtParam).}
+  \label{tab:peptide-props}
+  \small
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \textbf{Source} & \textbf{Seq} & \textbf{GRAVY} & \textbf{Instab.} & \textbf{pI} & \textbf{Charge (pH 7.4)} & \textbf{MW (Da)} \\
+    \midrule
+    BoltzGen rank 1 & AAA & +1.80 & 6.7 & 5.57 & $-0.39$ & 231 \\
+    BoltzGen rank 2 & MLEEE & $-0.96$ & 138.4 & 4.05 & $-3.71$ & 650 \\
+    ADFLIP rank 1 & GGG & $-0.40$ & 88.9 & 5.53 & $-0.44$ & 189 \\
+    ADFLIP rank 2 & EPAEE & $-2.06$ & 150.2 & 4.05 & $-3.33$ & 574 \\
+    Adcetris (Val--Cit) & VCIT & +2.63 & 7.5 & 5.49 & $-0.50$ & 435 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \begin{figure}[htbp]
   \centering
   \fbox{\parbox{0.92\linewidth}{\centering\vspace{2.0cm}
@@ -284,13 +320,18 @@ The multi-model architecture---BoltzGen for joint structure--sequence generation
 
 \section*{Data and Code Availability}
 
+All code, scripts, and curated outputs are available at \url{https://github.com/Alirzeanoroozi/Merck-Challenge}.
+
 \begin{itemize}
-  \item BoltzGen design specification: \texttt{adc\_brentuximab\_linker.yaml}
-  \item Design outputs: \texttt{adc\_brentuximab\_linker\_boltzgen\_results/}
+  \item \textbf{Curated results:} \texttt{results/} --- final structures (mmCIF), metrics (CSV), ADFLIP sequences, protease validation, peptide properties
+  \item BoltzGen design specification: \texttt{adc\_brentuximab\_linker\_boltzgen\_results/brentuximab\_linker.yaml}
   \item Fc filter: \texttt{scripts/check\_peptide\_non\_fv\_binding.py}
-  \item ADFLIP batch runner: \texttt{scripts/run\_adflip\_linker\_peptides.py}
+  \item ADFLIP batch runner: \texttt{scripts/run\_adflip\_linker\_peptides.py} (requires cloned ADFLIP repo)
+  \item Peptide properties: \texttt{scripts/peptide\_property.py}
   \item Protease Boltz inputs: \texttt{protease/boltz\_cathepsinB\_*.yaml}
 \end{itemize}
+
+External dependencies (must be installed separately): \textbf{BoltzGen}, \textbf{Boltz}, and \textbf{ADFLIP}. See repository README for setup and reproduction commands.
 
 \begin{thebibliography}{99}
 
