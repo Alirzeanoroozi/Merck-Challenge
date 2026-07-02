@@ -58,7 +58,7 @@ BoltzGen-ADC contributes:
 \begin{enumerate}
   \item A \textbf{universal conjugate specification} connecting any Fv sequence to any payload SMILES via designed 2--6 residue peptides.
   \item A multi-stage quality pipeline: BoltzGen design $\rightarrow$ ADFLIP inverse folding $\rightarrow$ Fc filtering $\rightarrow$ protease-cleavage filtering $\rightarrow$ Boltz protease validation.
-  \item An \textit{in silico} proof-of-concept on brentuximab--MMAE with ranked, synthesizable linker candidates.
+  \item An \textit{in silico} proof-of-concept on brentuximab--MMAE with 10 ranked, synthesizable linker candidates from a 50-design generative campaign.
 \end{enumerate}
 
 \section{Methods}
@@ -201,7 +201,7 @@ Results are summarized in Table~\ref{tab:peptide-props} and stored in \texttt{re
   \centering
   \fbox{\parbox{0.92\linewidth}{\centering\vspace{2.0cm}
   \textbf{[Figure 2 placeholder]}\\
-  Boltz-predicted cathepsin~B--linker peptide complexes for ranked designs (e.g., MLEEE, AAA).
+  Boltz-predicted cathepsin~B--linker peptide complexes for 10 ranked designs (e.g., MRPE, ASPTFS, MSPIIV).
   \vspace{2.0cm}}}
   \caption{Protease validation structures from Boltz. \textit{[Replace with Mol* renders.]}}
   \label{fig:protease}
@@ -209,90 +209,115 @@ Results are summarized in Table~\ref{tab:peptide-props} and stored in \texttt{re
 
 \subsection{Exemplar: brentuximab--MMAE}
 
-We instantiate the pipeline for Adcetris (brentuximab vedotin): cAC10 Fv sequences, MMAE payload SMILES, and \texttt{peptide-anything} protocol with 10 intermediate designs and a final budget of 2--10 ranked candidates.
+We instantiate the pipeline for Adcetris (brentuximab vedotin): cAC10 Fv sequences, MMAE payload SMILES, and \texttt{peptide-anything} protocol with 50 intermediate designs and a final budget of 10 ranked candidates (\texttt{python main.py --num-designs 50 --budget 10}).
 
 \section{Results}
 
 \subsection{BoltzGen design outputs}
 
-Table~\ref{tab:boltzgen-outputs} summarizes final ranked brentuximab--MMAE linker designs from BoltzGen. Both candidates pass refolding RMSD thresholds; liability scoring highlights distinct stability--cleavage trade-offs (DPP4 vs.\ MetOx).
+From 50 sampled conjugates, BoltzGen filtering retained 10 diverse final ranked brentuximab--MMAE linker designs (Table~\ref{tab:boltzgen-outputs}). Sequences span 2--6 residues; all pass refolding RMSD thresholds ($<2$\,\AA). Mean design-to-target iPTM is 0.40 (range 0.37--0.46). Liability scoring flags MetOx at N-terminal methionine in 7/10 designs; ranks 8 and 10 carry ProtTryp motifs (cathepsin-favorable); rank 9 carries a DPP4 circulation liability.
 
 \begin{table}[htbp]
   \centering
-  \caption{BoltzGen outputs for final ranked brentuximab--MMAE linker designs.}
+  \caption{BoltzGen outputs for 10 final ranked brentuximab--MMAE linker designs.}
   \label{tab:boltzgen-outputs}
-  \small
-  \begin{tabular}{@{}clcccccc@{}}
+  \scriptsize
+  \begin{tabular}{@{}rlcccccl@{}}
     \toprule
-    \textbf{Rank} & \textbf{Sequence} & \textbf{Len} & \textbf{iPTM} & \textbf{PAE} & \textbf{RMSD (\AA)} & \textbf{Liability} & \textbf{Pass} \\
+    \textbf{Rank} & \textbf{Seq} & \textbf{Len} & \textbf{iPTM} & \textbf{PAE} & \textbf{RMSD (\AA)} & \textbf{Filters} & \textbf{Liability} \\
     \midrule
-    1 & AAA & 3 & 0.380 & 10.75 & 1.51 & DPP4 (sev.\ 5) & partial \\
-    2 & MLEEE & 5 & 0.373 & 10.06 & 1.17 & MetOx (sev.\ 5) & partial \\
+    1 & MR & 2 & 0.460 & 8.19 & 1.29 & 9/9 & MetOx \\
+    2 & MHH & 3 & 0.437 & 8.39 & 1.47 & 9/9 & MetOx \\
+    3 & MSPPA & 5 & 0.396 & 9.53 & 0.73 & 9/9 & MetOx \\
+    4 & GSPP & 4 & 0.406 & 9.55 & 1.53 & 9/9 & --- \\
+    5 & MSPPT & 5 & 0.396 & 9.75 & 0.77 & 9/9 & MetOx \\
+    6 & MSPIIV & 6 & 0.385 & 9.44 & 1.61 & 9/9 & MetOx; HydroPatch \\
+    7 & MGPLS & 5 & 0.375 & 10.21 & 1.69 & 9/9 & MetOx \\
+    8 & MRPE & 4 & 0.418 & 9.35 & 1.37 & 9/9 & ProtTryp; MetOx \\
+    9 & ASPTFS & 6 & 0.375 & 10.76 & 1.85 & 9/9 & DPP4 \\
+    10 & GSKAP & 5 & 0.373 & 10.41 & 1.35 & 9/9 & ProtTryp \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Fc filtering results}
 
-Both final designs pass the Fc filter: linker peptides contact only Fv-region residues (7 and 14 heavy-atom contacts respectively; 0 non-Fv contacts at 4.5\,\AA), consistent with preservation of constant-region integrity.
+All 10 final designs pass the Fc filter: linker peptides contact only Fv-region residues (8--17 heavy-atom Fv contacts per design; 0 non-Fv contacts at 4.5\,\AA\ for every candidate), consistent with preservation of constant-region integrity.
 
 \subsection{ADFLIP inverse folding on final structures}
 
-ADFLIP was run on final ranked conjugate mmCIF files with peptide-only design masks (Table~\ref{tab:adflip-outputs}). Native sequences are those assigned by BoltzGen; ADFLIP sequences are all-atom inverse-folded proposals conditioned on the full conjugate structure.
+ADFLIP was run on all 10 final ranked conjugate mmCIF files with peptide-only design masks (Table~\ref{tab:adflip-outputs}). Native sequences are those assigned by BoltzGen; ADFLIP sequences are all-atom inverse-folded proposals conditioned on the full conjugate structure. Sequence recovery ranges from 0.00 (ranks 1--2) to 0.75 (rank 4); ADFLIP frequently proposes glycine- and proline-rich alternatives, consistent with backbone flexibility at the antibody--payload junction.
 
 \begin{table}[htbp]
   \centering
-  \caption{ADFLIP inverse folding on linker peptides in final BoltzGen structures.}
+  \caption{ADFLIP inverse folding on linker peptides in final BoltzGen structures (10 designs).}
   \label{tab:adflip-outputs}
-  \small
-  \begin{tabular}{@{}lcccc@{}}
+  \scriptsize
+  \begin{tabular}{@{}rlccr@{}}
     \toprule
-    \textbf{Structure} & \textbf{Native (BoltzGen)} & \textbf{ADFLIP} & \textbf{Recovery} & \textbf{Residues} \\
+    \textbf{Rank} & \textbf{Native (BoltzGen)} & \textbf{ADFLIP} & \textbf{Recovery} & \textbf{Len} \\
     \midrule
-    rank1\_brentuximab\_linker\_1 & AAA & GGG & 0.00 & 3 \\
-    rank2\_brentuximab\_linker\_0 & MLEEE & EPAEE & 0.40 & 5 \\
+    1 & MR & GG & 0.00 & 2 \\
+    2 & MHH & SDD & 0.00 & 3 \\
+    3 & MSPPA & LAPLL & 0.20 & 5 \\
+    4 & GSPP & GGPP & 0.75 & 4 \\
+    5 & MSPPT & MGPDD & 0.40 & 5 \\
+    6 & MSPIIV & GGPHHH & 0.17 & 6 \\
+    7 & MGPLS & GPPEV & 0.20 & 5 \\
+    8 & MRPE & GLPP & 0.25 & 4 \\
+    9 & ASPTFS & PPPPPF & 0.17 & 6 \\
+    10 & GSKAP & GGPPP & 0.40 & 5 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\noindent\textit{Run:} \texttt{scripts/run\_adflip\_linker\_peptides.py} from the ADFLIP repo root (requires \texttt{pyg-lib}; see \texttt{scripts/requirements-adflip.txt}).
+\noindent\textit{Run:} \texttt{python main.py} or \texttt{scripts/run\_adflip\_linker\_peptides.py} from the ADFLIP repo root (requires \texttt{pyg-lib}; see \texttt{scripts/requirements-adflip.txt}).
 
 \subsection{Boltz protease-validation outputs}
 
-Table~\ref{tab:boltz-outputs} reports Boltz confidence metrics for cathepsin~B--peptide complexes built from top linker sequences.
+Table~\ref{tab:boltz-outputs} reports Boltz confidence metrics for cathepsin~B--peptide complexes built from all 10 unique linker sequences. Mean confidence score is 0.71 (range 0.67--0.76); mean complex pLDDT is 0.74. Rank-8 (MRPE) achieves the highest interface confidence (iPTM 0.77), consistent with its ProtTryp liability motif.
 
 \begin{table}[htbp]
   \centering
-  \caption{Boltz structure-prediction outputs for cathepsin~B--linker peptide complexes.}
+  \caption{Boltz structure-prediction outputs for cathepsin~B--linker peptide complexes (10 designs).}
   \label{tab:boltz-outputs}
-  \small
+  \scriptsize
   \begin{tabular}{@{}lcccc@{}}
     \toprule
     \textbf{Peptide} & \textbf{Confidence} & \textbf{ptm} & \textbf{iptm} & \textbf{complex\_plddt} \\
     \midrule
-    MLEEE + cathepsin~B & 0.701 & 0.943 & 0.459 & 0.762 \\
-    AAA + cathepsin~B & 0.713 & 0.969 & 0.496 & 0.767 \\
+    MRPE & 0.758 & 0.924 & 0.770 & 0.755 \\
+    ASPTFS & 0.744 & 0.878 & 0.724 & 0.749 \\
+    MSPIIV & 0.742 & 0.859 & 0.743 & 0.742 \\
+    GSKAP & 0.724 & 0.911 & 0.602 & 0.754 \\
+    MHH & 0.703 & 0.947 & 0.598 & 0.729 \\
+    MGPLS & 0.697 & 0.958 & 0.583 & 0.725 \\
+    GSPP & 0.694 & 0.959 & 0.513 & 0.740 \\
+    MSPPA & 0.686 & 0.870 & 0.478 & 0.738 \\
+    MSPPT & 0.676 & 0.847 & 0.363 & 0.755 \\
+    MR & 0.667 & 0.847 & 0.321 & 0.753 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Peptide physicochemical properties}
 
-Table~\ref{tab:peptide-props} compares BoltzGen-native, ADFLIP-refined, and Adcetris Val--Cit reference sequences. The BoltzGen rank-1 peptide (AAA) and clinical Val--Cit proxy (VCIT) share low instability indices ($<40$) and positive GRAVY, consistent with compact hydrophobic cleavage triggers. Rank-2 (MLEEE) and ADFLIP proposals (GGG, EPAEE) are more hydrophilic (negative GRAVY) and carry higher instability scores, reflecting glutamate-rich, charged compositions that may improve solubility at the cost of plasma stability. Charge at lysosomal pH ($\sim$5) remains near neutral for all candidates, supporting endosomal retention prior to proteolytic release.
+Table~\ref{tab:peptide-props} compares representative BoltzGen-native, ADFLIP-refined, and Adcetris Val--Cit reference sequences across the 10-design panel. Rank-7 (MGPLS) has the lowest instability index (8.0) among BoltzGen natives; rank-3 (MSPPA) is highest (260.8). Most candidates are negatively charged at pH~7.4, favoring aqueous solubility over the hydrophobic Val--Cit clinical proxy (VCIT, GRAVY +2.63). Full properties for all 10 designs plus ADFLIP proposals are in \texttt{results/peptide\_properties.csv}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Peptide physicochemical properties (\texttt{results/peptide\_properties.csv}). Instability index $<40$ = stable (ProtParam).}
+  \caption{Representative peptide physicochemical properties (\texttt{results/peptide\_properties.csv}). Instability index $<40$ = stable (ProtParam).}
   \label{tab:peptide-props}
   \small
   \begin{tabular}{@{}llccccc@{}}
     \toprule
     \textbf{Source} & \textbf{Seq} & \textbf{GRAVY} & \textbf{Instab.} & \textbf{pI} & \textbf{Charge (pH 7.4)} & \textbf{MW (Da)} \\
     \midrule
-    BoltzGen rank 1 & AAA & +1.80 & 6.7 & 5.57 & $-0.39$ & 231 \\
-    BoltzGen rank 2 & MLEEE & $-0.96$ & 138.4 & 4.05 & $-3.71$ & 650 \\
-    ADFLIP rank 1 & GGG & $-0.40$ & 88.9 & 5.53 & $-0.44$ & 189 \\
-    ADFLIP rank 2 & EPAEE & $-2.06$ & 150.2 & 4.05 & $-3.33$ & 574 \\
+    BoltzGen rank 1 & MR & $-1.30$ & $-32.7$ & 9.50 & $+0.28$ & 305 \\
+    BoltzGen rank 4 & GSPP & $-1.10$ & 165.5 & 5.53 & $-0.44$ & 356 \\
+    BoltzGen rank 7 & MGPLS & $+0.58$ & 8.0 & 5.28 & $-0.72$ & 504 \\
+    BoltzGen rank 8 & MRPE & $-1.93$ & 80.3 & 5.97 & $-0.71$ & 532 \\
+    ADFLIP rank 5 & MGPDD & $-1.42$ & $-7.1$ & 4.05 & $-2.71$ & 534 \\
     Adcetris (Val--Cit) & VCIT & +2.63 & 7.5 & 5.49 & $-0.50$ & 435 \\
     \bottomrule
   \end{tabular}
@@ -323,7 +348,8 @@ The multi-model architecture---BoltzGen for joint structure--sequence generation
 All code, scripts, and curated outputs are available at \url{https://github.com/Alirzeanoroozi/Merck-Challenge}.
 
 \begin{itemize}
-  \item \textbf{Curated results:} \texttt{results/} --- final structures (mmCIF), metrics (CSV), ADFLIP sequences, protease validation, peptide properties
+  \item \textbf{Curated results:} \texttt{results/} --- final structures (mmCIF), metrics (CSV), ADFLIP sequences, protease validation, peptide properties, \texttt{pipeline\_summary.csv}
+  \item \textbf{Pipeline entry point:} \texttt{main.py} --- end-to-end orchestrator (\texttt{python main.py --num-designs 50 --budget 10})
   \item BoltzGen design specification: \texttt{adc\_brentuximab\_linker\_boltzgen\_results/brentuximab\_linker.yaml}
   \item Fc filter: \texttt{scripts/check\_peptide\_non\_fv\_binding.py}
   \item ADFLIP batch runner: \texttt{scripts/run\_adflip\_linker\_peptides.py} (requires cloned ADFLIP repo)

@@ -1,0 +1,634 @@
+Using dataset artifact: /home/anoroozi/.cache/huggingface/hub/datasets--boltzgen--inference-data/snapshots/c3d36fd276e9caf098c75d4113c6d5eb320b1a4c/mols.zip
+************** Checking design spec: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/brentuximab_linker.yaml **************
+Total designed residues: 5
+Design specification visualization is written to brentuximab_linker.cif
+***********************************************************************************************************************************************
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/anoroozi/miniconda3/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s][Step 1/5] design - Predicting: |          | 0/? [00:00<?, ?it/s][Step 1/5] design - Predicting: |          | 0/? [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/50 [00:00<?, ?it/s]  [Step 1/5] design - Predicting DataLoader 0: :   0%|          | 0/50 [00:00<?, ?it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/lib/python3.13/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_00.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :   2%|▏         | 1/50 [00:13<10:57,  0.07it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_01.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :   4%|▍         | 2/50 [00:24<09:59,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_02.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :   6%|▌         | 3/50 [00:36<09:32,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_03.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :   8%|▊         | 4/50 [00:48<09:12,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_04.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  10%|█         | 5/50 [00:59<08:56,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/triton/compiler/code_generator.py:629: DeprecationWarning: AnnAssign.__init__ missing 1 required positional argument: 'simple'. This will become an error in Python 3.15.
+  init_node = ast.AnnAssign(target=st_target, value=default_value, annotation=annotation)
+/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_05.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  12%|█▏        | 6/50 [01:11<08:43,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_06.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  14%|█▍        | 7/50 [01:23<08:30,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_07.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  16%|█▌        | 8/50 [01:34<08:17,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_08.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  18%|█▊        | 9/50 [01:46<08:04,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_09.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  20%|██        | 10/50 [01:57<07:51,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_10.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  22%|██▏       | 11/50 [02:09<07:39,  0.08it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_11.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  24%|██▍       | 12/50 [02:21<07:26,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_12.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+Switched step_scale to 2.0
+Switched noise_scale to 0.88
+[Step 1/5] design - Predicting DataLoader 0: :  26%|██▌       | 13/50 [02:32<07:14,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_13.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  28%|██▊       | 14/50 [02:44<07:02,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_14.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  30%|███       | 15/50 [02:55<06:50,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_15.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  32%|███▏      | 16/50 [03:07<06:38,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_16.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  34%|███▍      | 17/50 [03:18<06:26,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_17.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  36%|███▌      | 18/50 [03:30<06:14,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_18.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  38%|███▊      | 19/50 [03:42<06:02,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_19.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  40%|████      | 20/50 [03:53<05:50,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_20.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  42%|████▏     | 21/50 [04:05<05:39,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_21.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  44%|████▍     | 22/50 [04:17<05:27,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_22.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  46%|████▌     | 23/50 [04:28<05:15,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_23.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  48%|████▊     | 24/50 [04:40<05:03,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_24.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  50%|█████     | 25/50 [04:51<04:51,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_25.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+Loaded weights from /home/anoroozi/.cache/huggingface/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_adherence.ckpt
+Switched checkpoint.
+[Step 1/5] design - Predicting DataLoader 0: :  52%|█████▏    | 26/50 [05:04<04:40,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_26.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  54%|█████▍    | 27/50 [05:15<04:29,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_27.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  56%|█████▌    | 28/50 [05:27<04:17,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_28.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  58%|█████▊    | 29/50 [05:39<04:05,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_29.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  60%|██████    | 30/50 [05:50<03:53,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_30.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  62%|██████▏   | 31/50 [06:02<03:42,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_31.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  64%|██████▍   | 32/50 [06:13<03:30,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_32.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  66%|██████▌   | 33/50 [06:25<03:18,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_33.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  68%|██████▊   | 34/50 [06:37<03:06,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_34.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  70%|███████   | 35/50 [06:48<02:55,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_35.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  72%|███████▏  | 36/50 [07:00<02:43,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_36.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+Switched step_scale to 1.8
+Switched noise_scale to 0.95
+[Step 1/5] design - Predicting DataLoader 0: :  74%|███████▍  | 37/50 [07:12<02:31,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_37.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  76%|███████▌  | 38/50 [07:23<02:20,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_38.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  78%|███████▊  | 39/50 [07:35<02:08,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_39.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  80%|████████  | 40/50 [07:46<01:56,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_40.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  82%|████████▏ | 41/50 [07:58<01:45,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_41.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  84%|████████▍ | 42/50 [08:09<01:33,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_42.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  86%|████████▌ | 43/50 [08:21<01:21,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_43.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  88%|████████▊ | 44/50 [08:33<01:09,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_44.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  90%|█████████ | 45/50 [08:44<00:58,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_45.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  92%|█████████▏| 46/50 [08:56<00:46,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_46.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  94%|█████████▍| 47/50 [09:08<00:34,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_47.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: :  96%|█████████▌| 48/50 [09:19<00:23,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_48.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+Switched step_scale to 2.0
+Switched noise_scale to 0.88
+[Step 1/5] design - Predicting DataLoader 0: :  98%|█████████▊| 49/50 [09:31<00:11,  0.09it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:377: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs/brentuximab_linker_49.cif' mode='w' encoding='UTF-8'>
+  open(gen_path, "w").write(
+[Step 1/5] design - Predicting DataLoader 0: : 100%|██████████| 50/50 [09:43<00:00,  0.09it/s]Number of failed examples: 0
+[Step 1/5] design - Predicting DataLoader 0: : 100%|██████████| 50/50 [09:43<00:00,  0.09it/s]
+/home/anoroozi/miniconda3/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Initializing FromGeneratedDataModule datasets for /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs
+[Info] Number of files to process (including already processed ones): 52
+Found 1 targets and 52 remaining designs that still need to be processed in this step.
+Predicting: |          | 0/? [00:00<?, ?it/s][Step 2/5] inverse_folding - Predicting: |          | 0/? [00:00<?, ?it/s][Step 2/5] inverse_folding - Predicting: |          | 0/? [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/52 [00:00<?, ?it/s]           [Step 2/5] inverse_folding - Predicting DataLoader 0: :   0%|          | 0/52 [00:00<?, ?it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :   2%|▏         | 1/52 [00:00<00:31,  1.64it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :   4%|▍         | 2/52 [00:00<00:18,  2.68it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :   6%|▌         | 3/52 [00:00<00:14,  3.37it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :   8%|▊         | 4/52 [00:01<00:12,  3.83it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  10%|▉         | 5/52 [00:01<00:11,  4.19it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  12%|█▏        | 6/52 [00:01<00:10,  4.48it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  13%|█▎        | 7/52 [00:01<00:09,  4.69it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  15%|█▌        | 8/52 [00:01<00:09,  4.85it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  17%|█▋        | 9/52 [00:01<00:08,  4.97it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  19%|█▉        | 10/52 [00:01<00:08,  5.10it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  21%|██        | 11/52 [00:02<00:07,  5.22it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  23%|██▎       | 12/52 [00:02<00:07,  5.31it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  25%|██▌       | 13/52 [00:02<00:07,  5.40it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  27%|██▋       | 14/52 [00:02<00:06,  5.47it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  29%|██▉       | 15/52 [00:02<00:06,  5.53it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  31%|███       | 16/52 [00:02<00:06,  5.58it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  33%|███▎      | 17/52 [00:03<00:06,  5.63it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  35%|███▍      | 18/52 [00:03<00:05,  5.68it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  37%|███▋      | 19/52 [00:03<00:05,  5.72it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  38%|███▊      | 20/52 [00:03<00:05,  5.76it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  40%|████      | 21/52 [00:03<00:05,  5.79it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  42%|████▏     | 22/52 [00:03<00:05,  5.80it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  44%|████▍     | 23/52 [00:03<00:04,  5.85it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  46%|████▌     | 24/52 [00:04<00:04,  5.87it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  48%|████▊     | 25/52 [00:04<00:04,  5.90it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  50%|█████     | 26/52 [00:04<00:04,  5.94it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  52%|█████▏    | 27/52 [00:04<00:04,  5.93it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  54%|█████▍    | 28/52 [00:04<00:04,  5.96it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  56%|█████▌    | 29/52 [00:04<00:03,  5.98it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  58%|█████▊    | 30/52 [00:04<00:03,  6.01it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  60%|█████▉    | 31/52 [00:05<00:03,  6.03it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  62%|██████▏   | 32/52 [00:05<00:03,  6.05it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  63%|██████▎   | 33/52 [00:05<00:03,  6.05it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  65%|██████▌   | 34/52 [00:05<00:02,  6.07it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  67%|██████▋   | 35/52 [00:05<00:02,  5.88it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  69%|██████▉   | 36/52 [00:06<00:02,  5.92it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  71%|███████   | 37/52 [00:06<00:02,  5.93it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  73%|███████▎  | 38/52 [00:06<00:02,  5.95it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  75%|███████▌  | 39/52 [00:06<00:02,  5.97it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  77%|███████▋  | 40/52 [00:06<00:02,  5.97it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  79%|███████▉  | 41/52 [00:06<00:01,  5.99it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  81%|████████  | 42/52 [00:06<00:01,  6.01it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  83%|████████▎ | 43/52 [00:07<00:01,  6.03it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  85%|████████▍ | 44/52 [00:07<00:01,  6.02it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  87%|████████▋ | 45/52 [00:07<00:01,  6.04it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  88%|████████▊ | 46/52 [00:07<00:00,  6.05it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  90%|█████████ | 47/52 [00:07<00:00,  6.06it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  92%|█████████▏| 48/52 [00:07<00:00,  6.07it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  94%|█████████▍| 49/52 [00:08<00:00,  6.07it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  96%|█████████▌| 50/52 [00:08<00:00,  6.08it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  98%|█████████▊| 51/52 [00:08<00:00,  6.10it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: : 100%|██████████| 52/52 [00:08<00:00,  6.12it/s]Number of failed examples: 0
+[Step 2/5] inverse_folding - Predicting DataLoader 0: : 100%|██████████| 52/52 [00:08<00:00,  6.12it/s]
+/home/anoroozi/miniconda3/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Initializing FromGeneratedDataModule datasets for /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded
+[Info] Number of files to process (including already processed ones): 52
+Found 1 targets and 52 remaining designs that still need to be processed in this step.
+Predicting: |          | 0/? [00:00<?, ?it/s][Step 3/5] folding - Predicting: |          | 0/? [00:00<?, ?it/s][Step 3/5] folding - Predicting: |          | 0/? [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/52 [00:00<?, ?it/s]   [Step 3/5] folding - Predicting DataLoader 0: :   0%|          | 0/52 [00:00<?, ?it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/lib/python3.13/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_0.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :   2%|▏         | 1/52 [00:21<18:35,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_00.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :   4%|▍         | 2/52 [00:42<17:33,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_01.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :   6%|▌         | 3/52 [01:02<16:54,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_02.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :   8%|▊         | 4/52 [01:22<16:24,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_03.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  10%|▉         | 5/52 [01:42<16:01,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_04.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  12%|█▏        | 6/52 [02:02<15:40,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_05.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  13%|█▎        | 7/52 [02:23<15:19,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_06.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  15%|█▌        | 8/52 [02:43<14:58,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_07.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  17%|█▋        | 9/52 [03:03<14:38,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_08.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  19%|█▉        | 10/52 [03:24<14:17,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_09.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  21%|██        | 11/52 [03:44<13:56,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_1.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  23%|██▎       | 12/52 [04:04<13:36,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_10.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  25%|██▌       | 13/52 [04:25<13:15,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_11.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  27%|██▋       | 14/52 [04:45<12:54,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_12.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  29%|██▉       | 15/52 [05:05<12:33,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_13.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  31%|███       | 16/52 [05:25<12:13,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_14.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  33%|███▎      | 17/52 [05:46<11:52,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_15.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  35%|███▍      | 18/52 [06:06<11:32,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_16.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  37%|███▋      | 19/52 [06:26<11:11,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_17.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  38%|███▊      | 20/52 [06:47<10:51,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_18.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  40%|████      | 21/52 [07:07<10:31,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_19.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  42%|████▏     | 22/52 [07:28<10:11,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_20.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  44%|████▍     | 23/52 [07:48<09:50,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_21.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  46%|████▌     | 24/52 [08:08<09:29,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_22.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  48%|████▊     | 25/52 [08:28<09:09,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_23.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  50%|█████     | 26/52 [08:48<08:48,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_24.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  52%|█████▏    | 27/52 [09:08<08:28,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_25.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  54%|█████▍    | 28/52 [09:29<08:08,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_26.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  56%|█████▌    | 29/52 [09:49<07:47,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_27.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  58%|█████▊    | 30/52 [10:10<07:27,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_28.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  60%|█████▉    | 31/52 [10:30<07:07,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_29.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  62%|██████▏   | 32/52 [10:50<06:46,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_30.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  63%|██████▎   | 33/52 [11:11<06:26,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_31.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  65%|██████▌   | 34/52 [11:31<06:06,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_32.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  67%|██████▋   | 35/52 [11:51<05:45,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_33.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  69%|██████▉   | 36/52 [12:11<05:25,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_34.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  71%|███████   | 37/52 [12:32<05:04,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_35.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  73%|███████▎  | 38/52 [12:52<04:44,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_36.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  75%|███████▌  | 39/52 [13:12<04:24,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_37.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  77%|███████▋  | 40/52 [13:32<04:03,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_38.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  79%|███████▉  | 41/52 [13:52<03:43,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_39.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  81%|████████  | 42/52 [14:12<03:23,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_40.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  83%|████████▎ | 43/52 [14:33<03:02,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_41.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  85%|████████▍ | 44/52 [14:53<02:42,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_42.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  87%|████████▋ | 45/52 [15:14<02:22,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_43.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  88%|████████▊ | 46/52 [15:33<02:01,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_44.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  90%|█████████ | 47/52 [15:54<01:41,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_45.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  92%|█████████▏| 48/52 [16:14<01:21,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_46.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  94%|█████████▍| 49/52 [16:35<01:00,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_47.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  96%|█████████▌| 50/52 [16:55<00:40,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_48.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: :  98%|█████████▊| 51/52 [17:15<00:20,  0.05it/s]/home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/task/predict/writer.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded/refold_cif/brentuximab_linker_49.cif' mode='w' encoding='UTF-8'>
+  open(self.refold_cif_dir / f"{batch['id'][0]}.cif", "w").write(cif_text)
+[Step 3/5] folding - Predicting DataLoader 0: : 100%|██████████| 52/52 [17:36<00:00,  0.05it/s]Number of failed structure predictions: 0
+[Step 3/5] folding - Predicting DataLoader 0: : 100%|██████████| 52/52 [17:36<00:00,  0.05it/s]
+Initializing FromGeneratedDataModule datasets for /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded
+[Info] Number of files to process (including already processed ones): 52
+Found 1 targets and 52 remaining designs that still need to be processed in this step.
+Processing samples:   0%|          | 0/52 [00:00<?, ?it/s]Processing samples:   2%|▏         | 1/52 [00:18<15:33, 18.30s/it]Processing samples:   4%|▍         | 2/52 [00:18<06:35,  7.91s/it]Processing samples:   6%|▌         | 3/52 [00:19<03:39,  4.48s/it]Processing samples:   8%|▊         | 4/52 [00:19<02:22,  2.96s/it]Processing samples:  10%|▉         | 5/52 [00:20<01:32,  1.98s/it]Processing samples:  12%|█▏        | 6/52 [00:21<01:25,  1.86s/it]Processing samples:  13%|█▎        | 7/52 [00:22<01:05,  1.45s/it]Processing samples:  15%|█▌        | 8/52 [00:22<00:46,  1.06s/it]Processing samples:  19%|█▉        | 10/52 [00:22<00:24,  1.70it/s]Processing samples:  23%|██▎       | 12/52 [00:23<00:20,  1.99it/s]Processing samples:  25%|██▌       | 13/52 [00:24<00:20,  1.88it/s]Processing samples:  27%|██▋       | 14/52 [00:25<00:23,  1.61it/s]Processing samples:  31%|███       | 16/52 [00:25<00:15,  2.30it/s]Processing samples:  33%|███▎      | 17/52 [00:25<00:14,  2.46it/s]Processing samples:  35%|███▍      | 18/52 [00:27<00:23,  1.44it/s]Processing samples:  37%|███▋      | 19/52 [00:27<00:22,  1.48it/s]Processing samples:  38%|███▊      | 20/52 [00:31<00:44,  1.38s/it]Processing samples:  40%|████      | 21/52 [00:32<00:42,  1.37s/it]Processing samples:  42%|████▏     | 22/52 [00:34<00:42,  1.41s/it]Processing samples:  44%|████▍     | 23/52 [00:34<00:36,  1.25s/it]Processing samples:  46%|████▌     | 24/52 [00:36<00:40,  1.46s/it]Processing samples:  48%|████▊     | 25/52 [00:38<00:37,  1.39s/it]Processing samples:  50%|█████     | 26/52 [00:38<00:29,  1.12s/it]Processing samples:  52%|█████▏    | 27/52 [00:38<00:21,  1.14it/s]Processing samples:  54%|█████▍    | 28/52 [00:39<00:18,  1.30it/s]Processing samples:  56%|█████▌    | 29/52 [00:39<00:13,  1.68it/s]Processing samples:  58%|█████▊    | 30/52 [00:39<00:11,  1.97it/s]Processing samples:  60%|█████▉    | 31/52 [00:40<00:12,  1.67it/s]Processing samples:  62%|██████▏   | 32/52 [00:40<00:09,  2.09it/s]Processing samples:  63%|██████▎   | 33/52 [00:41<00:10,  1.78it/s]Processing samples:  65%|██████▌   | 34/52 [00:41<00:08,  2.25it/s]Processing samples:  67%|██████▋   | 35/52 [00:42<00:09,  1.83it/s]Processing samples:  71%|███████   | 37/52 [00:42<00:04,  3.01it/s]Processing samples:  73%|███████▎  | 38/52 [00:43<00:05,  2.44it/s]Processing samples:  75%|███████▌  | 39/52 [00:44<00:06,  1.87it/s]Processing samples:  77%|███████▋  | 40/52 [00:44<00:05,  2.11it/s]Processing samples:  79%|███████▉  | 41/52 [00:46<00:08,  1.28it/s]Processing samples:  81%|████████  | 42/52 [00:47<00:09,  1.08it/s]Processing samples:  83%|████████▎ | 43/52 [00:48<00:07,  1.16it/s]Processing samples:  87%|████████▋ | 45/52 [00:49<00:04,  1.47it/s]Processing samples:  88%|████████▊ | 46/52 [00:49<00:03,  1.60it/s]Processing samples:  90%|█████████ | 47/52 [00:49<00:02,  1.77it/s]Processing samples:  92%|█████████▏| 48/52 [00:50<00:01,  2.16it/s]Processing samples:  94%|█████████▍| 49/52 [00:50<00:01,  2.09it/s]Processing samples:  98%|█████████▊| 51/52 [00:50<00:00,  3.35it/s]Processing samples: 100%|██████████| 52/52 [00:53<00:00,  1.02s/it]
+Computed metrics successfully for 52 out of 52.
+Loading saved metrics from disk. 1% of total:   0%|          | 0/52 [00:00<?, ?it/s]Loading saved metrics from disk. 1% of total:  25%|██▌       | 13/52 [00:00<00:00, 122.84it/s]Loading saved metrics from disk. 1% of total:  56%|█████▌    | 29/52 [00:00<00:00, 142.14it/s]Loading saved metrics from disk. 1% of total:  88%|████████▊ | 46/52 [00:00<00:00, 154.10it/s]Loading saved metrics from disk. 1% of total: 100%|██████████| 52/52 [00:00<00:00, 151.16it/s]
+Number of targets: 1. Number of designs: 52.
+Total number of designs:    52
+Duplicates found: 7. Removing duplicates. 45 designs remain.
+
+Num designs that pass the has_x filter with threshold 0 where lower is better: 45
+Remaining designs: 45
+Num designs that pass the filter_rmsd filter with threshold 2 where lower is better: 26
+Remaining designs: 26
+Num designs that pass the filter_rmsd_design filter with threshold 2 where lower is better: 35
+Remaining designs: 22
+Num designs that pass the CYS_fraction filter with threshold 0 where lower is better: 45
+Remaining designs: 22
+Num designs that pass the ALA_fraction filter with threshold 0.3 where lower is better: 42
+Remaining designs: 21
+Num designs that pass the GLY_fraction filter with threshold 0.3 where lower is better: 25
+Remaining designs: 11
+Num designs that pass the GLU_fraction filter with threshold 0.3 where lower is better: 42
+Remaining designs: 11
+Num designs that pass the LEU_fraction filter with threshold 0.3 where lower is better: 45
+Remaining designs: 11
+Num designs that pass the VAL_fraction filter with threshold 0.3 where lower is better: 43
+Remaining designs: 10
+
+
+Performing lazy greedy diversity optimization.:   0%|          | 0/9 [00:00<?, ?it/s]Performing lazy greedy diversity optimization.: 100%|██████████| 9/9 [00:00<00:00, 30198.99it/s]
+copy top design files: 0it [00:00, ?it/s]copy top design files: 10it [00:00, 3490.60it/s]
+copy diversity files:   0%|          | 0/10 [00:00<?, ?it/s]copy diversity files: 100%|██████████| 10/10 [00:00<00:00, 5358.76it/s]
+Files + CSV saved to /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/final_ranked_designs
+
+Writing design files is done. Now making plots for a final summary .pdf file with statistics.
+Making liability plots for top 0 sequences.: 0it [00:00, ?it/s]Making liability plots for top 0 sequences.: 0it [00:00, ?it/s]
+A description of metrics and summarizing plots was written to: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/final_ranked_designs/results_overview.pdf
+
+=== Configuring pipeline ===
+Using dataset artifact: /home/anoroozi/.cache/huggingface/hub/datasets--boltzgen--inference-data/snapshots/c3d36fd276e9caf098c75d4113c6d5eb320b1a4c/mols.zip
+************** Checking design spec: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/brentuximab_linker.yaml **************
+Total designed residues: 4
+Design specification visualization is written to /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/brentuximab_linker.cif
+***********************************************************************************************************************************************
+Using kernels: True [device capability: (12, 0)]
+Config overrides for protocol peptide-anything: {'analysis': ['largest_hydrophobic=false', 'largest_hydrophobic_refolded=false'], 'filtering': ['filter_cysteine=true', 'alpha=0.01', 'refolding_rmsd_threshold=2']}
+Using 1 devices
+Raw designs will be saved to: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs
+Using diffusion batch size: 1
+Number of diffusion batches: 50
+Using model artifact: /home/anoroozi/.cache/huggingface/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_diverse.ckpt
+Using model artifact: /home/anoroozi/.cache/huggingface/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_adherence.ckpt
+Inverse fold will avoid the following residues: ['CYS']
+Inverse-folded designs will be saved to: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded
+Using model artifact: /home/anoroozi/.cache/huggingface/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_ifold.ckpt
+Using model artifact: /home/anoroozi/.cache/huggingface/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltz2_conf_final.ckpt
+Final ranked designs will be saved to: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/final_ranked_designs
+[1] design                   
+[2] inverse_folding          
+[3] folding                  
+[4] analysis                 
+[5] filtering                
+Renaming existing config directory to /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/previous-config-1
+Configuration complete. Configs written to /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/config
+Steps manifest written to /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/steps.yaml
+
+=== Executing pipeline ===
+**************************************************
+Pipeline step 1 of 5: design
+Running command: /home/anoroozi/miniconda3/bin/python3.13 /home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/resources/main.py /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/config/design.yaml
+✓ Step design completed successfully in 605.9s
+**************************************************
+Pipeline step 2 of 5: inverse_folding
+Running command: /home/anoroozi/miniconda3/bin/python3.13 /home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/resources/main.py /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/config/inverse_folding.yaml
+✓ Step inverse_folding completed successfully in 12.5s
+**************************************************
+Pipeline step 3 of 5: folding
+Running command: /home/anoroozi/miniconda3/bin/python3.13 /home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/resources/main.py /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/config/folding.yaml
+✓ Step folding completed successfully in 1080.9s
+**************************************************
+Pipeline step 4 of 5: analysis
+Running command: /home/anoroozi/miniconda3/bin/python3.13 /home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/resources/main.py /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/config/analysis.yaml
+✓ Step analysis completed successfully in 58.1s
+**************************************************
+Pipeline step 5 of 5: filtering
+Running command: /home/anoroozi/miniconda3/bin/python3.13 /home/anoroozi/miniconda3/lib/python3.13/site-packages/boltzgen/resources/main.py /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/config/filtering.yaml
+✓ Step filtering completed successfully in 7.4s
+
+>>> boltzgen check /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/brentuximab_linker.yaml
+
+>>> boltzgen run /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/brentuximab_linker.yaml --output /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results --protocol peptide-anything --num_designs 50 --budget 10
+Traceback (most recent call last):
+  File "/home/anoroozi/Github/Merck/main.py", line 495, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/anoroozi/Github/Merck/main.py", line 473, in main
+    records = stage_curate(args.budget)
+  File "/home/anoroozi/Github/Merck/main.py", line 124, in stage_curate
+    raise FileNotFoundError(f"Missing structure for rank {rec.rank}: {rec.cif_path}")
+FileNotFoundError: Missing structure for rank 1: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/final_ranked_designs/final_10_designs/brentuximab_linker_39.cif
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank1_brentuximab_linker_39.cif ...
+  native=MR  adflip=GG  recovery=0.0000
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank2_brentuximab_linker_40.cif ...
+  native=MHH  adflip=SDD  recovery=0.0000
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank3_brentuximab_linker_00.cif ...
+  native=MSPPA  adflip=LAPLL  recovery=0.2000
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank4_brentuximab_linker_09.cif ...
+  native=GSPP  adflip=GGPP  recovery=0.7500
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank5_brentuximab_linker_22.cif ...
+  native=MSPPT  adflip=MGPDD  recovery=0.4000
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank6_brentuximab_linker_07.cif ...
+  native=MSPIIV  adflip=GGPHHH  recovery=0.1667
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank7_brentuximab_linker_41.cif ...
+  native=MGPLS  adflip=GPPEV  recovery=0.2000
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank8_brentuximab_linker_14.cif ...
+  native=MRPE  adflip=GLPP  recovery=0.2500
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank9_brentuximab_linker_46.cif ...
+  native=ASPTFS  adflip=PPPPPF  recovery=0.1667
+Running ADFLIP on /home/anoroozi/Github/Merck/results/boltzgen/structures/rank10_brentuximab_linker_0.cif ...
+  native=GSKAP  adflip=GGPPP  recovery=0.4000
+Wrote /home/anoroozi/Github/Merck/results/adflip/adflip_peptide_sequences.csv
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 32.86it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 33.32it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 33.76it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 33.82it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 33.55it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:11<00:00,  0.09it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:11<00:00,  0.09it/s]
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 33.89it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:11<00:00,  0.09it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:11<00:00,  0.09it/s]
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 33.67it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 33.58it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 34.22it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]
+MSA server enabled: https://api.colabfold.com
+MSA server authentication: no credentials provided
+Checking input data.
+Processing 1 inputs with 1 threads.
+  0%|          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████| 1/1 [00:00<00:00, 33.70it/s]
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:76: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+Running structure prediction for 1 input.
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+You are using a CUDA device ('NVIDIA GeForce RTX 5070') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/1 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/1 [00:00<?, ?it/s]/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/anoroozi/miniconda3/envs/boltz312/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+  warnings.warn(
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|██████████| 1/1 [00:12<00:00,  0.08it/s]
+[curate] copied 10 structures to /home/anoroozi/Github/Merck/results/boltzgen/structures
+[fc_filter] rank 1 MR: PASS (Fv=9, non-Fv=0)
+[fc_filter] rank 2 MHH: PASS (Fv=11, non-Fv=0)
+[fc_filter] rank 3 MSPPA: PASS (Fv=15, non-Fv=0)
+[fc_filter] rank 4 GSPP: PASS (Fv=8, non-Fv=0)
+[fc_filter] rank 5 MSPPT: PASS (Fv=17, non-Fv=0)
+[fc_filter] rank 6 MSPIIV: PASS (Fv=11, non-Fv=0)
+[fc_filter] rank 7 MGPLS: PASS (Fv=14, non-Fv=0)
+[fc_filter] rank 8 MRPE: PASS (Fv=9, non-Fv=0)
+[fc_filter] rank 9 ASPTFS: PASS (Fv=10, non-Fv=0)
+[fc_filter] rank 10 GSKAP: PASS (Fv=8, non-Fv=0)
+[fc_filter] wrote /home/anoroozi/Github/Merck/results/fc_filter_results.csv
+
+>>> /home/anoroozi/miniconda3/bin/python /home/anoroozi/Github/Merck/scripts/run_adflip_linker_peptides.py --inputs /home/anoroozi/Github/Merck/results/boltzgen/structures/rank1_brentuximab_linker_39.cif /home/anoroozi/Github/Merck/results/boltzgen/structures/rank2_brentuximab_linker_40.cif /home/anoroozi/Github/Merck/results/boltzgen/structures/rank3_brentuximab_linker_00.cif /home/anoroozi/Github/Merck/results/boltzgen/structures/rank4_brentuximab_linker_09.cif /home/anoroozi/Github/Merck/results/boltzgen/structures/rank5_brentuximab_linker_22.cif /home/anoroozi/Github/Merck/results/boltzgen/structures/rank6_brentuximab_linker_07.cif /home/anoroozi/Github/Merck/results/boltzgen/structures/rank7_brentuximab_linker_41.cif /home/anoroozi/Github/Merck/results/boltzgen/structures/rank8_brentuximab_linker_14.cif /home/anoroozi/Github/Merck/results/boltzgen/structures/rank9_brentuximab_linker_46.cif /home/anoroozi/Github/Merck/results/boltzgen/structures/rank10_brentuximab_linker_0.cif --out-csv /home/anoroozi/Github/Merck/results/adflip/adflip_peptide_sequences.csv
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_ASPTFS.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_GSKAP.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_GSPP.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_MGPLS.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_MHH.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_MR.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_MRPE.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_MSPIIV.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_MSPPA.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+
+>>> /home/anoroozi/miniconda3/envs/boltz312/bin/boltz predict /home/anoroozi/Github/Merck/protease/boltz_cathepsinB_MSPPT.yaml --out_dir /home/anoroozi/Github/Merck/protease/boltz_runs --model boltz2 --use_msa_server --devices 1 --accelerator gpu
+[boltz_protease] wrote /home/anoroozi/Github/Merck/results/protease/boltz_protease_metrics.csv
+[peptide_properties] wrote /home/anoroozi/Github/Merck/results/peptide_properties.csv
+[summary] wrote /home/anoroozi/Github/Merck/results/pipeline_summary.csv (10 designs)
+
+Pipeline complete: 10 ranked designs in /home/anoroozi/Github/Merck/results

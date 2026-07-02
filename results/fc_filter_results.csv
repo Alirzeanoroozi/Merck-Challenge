@@ -1,0 +1,11 @@
+rank,structure,sequence,fv_contacts,non_fv_contacts,pass
+1,rank1_brentuximab_linker_39.cif,MR,9,0,True
+2,rank2_brentuximab_linker_40.cif,MHH,11,0,True
+3,rank3_brentuximab_linker_00.cif,MSPPA,15,0,True
+4,rank4_brentuximab_linker_09.cif,GSPP,8,0,True
+5,rank5_brentuximab_linker_22.cif,MSPPT,17,0,True
+6,rank6_brentuximab_linker_07.cif,MSPIIV,11,0,True
+7,rank7_brentuximab_linker_41.cif,MGPLS,14,0,True
+8,rank8_brentuximab_linker_14.cif,MRPE,9,0,True
+9,rank9_brentuximab_linker_46.cif,ASPTFS,10,0,True
+10,rank10_brentuximab_linker_0.cif,GSKAP,8,0,True

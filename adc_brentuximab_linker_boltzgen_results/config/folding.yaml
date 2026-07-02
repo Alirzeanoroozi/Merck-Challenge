@@ -20,7 +20,7 @@ data:
     pin_memory: true
     disulfide_prob: 1.0
     disulfide_on: true
-  design_dir: workbench/adc_brentuximab_linker/intermediate_designs_inverse_folded
+  design_dir: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded
   target_templates: true
   return_native: false
   fail_if_no_designs: true
@@ -50,7 +50,7 @@ trainer:
   devices: 1
   precision: bf16-mixed
 name: null
-output: workbench/adc_brentuximab_linker/intermediate_designs_inverse_folded
+output: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded
 checkpoint: /home/anoroozi/.cache/huggingface/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltz2_conf_final.ckpt
 matmul_precision: null
 recycling_steps: 3

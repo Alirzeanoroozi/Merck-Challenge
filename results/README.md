@@ -14,12 +14,22 @@ Curated *in silico* outputs for the brentuximab–MMAE exemplar. Raw BoltzGen ru
 | `protease/confidence/` | Boltz confidence JSON per complex |
 | `protease/boltz_protease_metrics.csv` | Summary ptm / iptm / pLDDT table |
 
-## Top designs
+## Top designs (budget 10)
 
-| Rank | BoltzGen | ADFLIP | Fc filter |
-|------|----------|--------|-----------|
-| 1 | AAA | GGG | pass |
-| 2 | MLEEE | EPAEE | pass |
+| Rank | BoltzGen | ADFLIP | Fc filter | Boltz conf. |
+|------|----------|--------|-----------|-------------|
+| 1 | MR | GG | pass | 0.667 |
+| 2 | MHH | SDD | pass | 0.703 |
+| 3 | MSPPA | LAPLL | pass | 0.686 |
+| 4 | GSPP | GGPP | pass | 0.694 |
+| 5 | MSPPT | MGPDD | pass | 0.676 |
+| 6 | MSPIIV | GGPHHH | pass | 0.742 |
+| 7 | MGPLS | GPPEV | pass | 0.697 |
+| 8 | MRPE | GLPP | pass | 0.758 |
+| 9 | ASPTFS | PPPPPF | pass | 0.744 |
+| 10 | GSKAP | GGPPP | pass | 0.724 |
+
+Full merged metrics: `pipeline_summary.csv`
 
 Regenerate peptide properties:
 

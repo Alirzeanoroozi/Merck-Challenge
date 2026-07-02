@@ -25,7 +25,7 @@ data:
     design_mask_override: null
     multiplicity: 1
   fail_if_no_designs: true
-  design_dir: workbench/adc_brentuximab_linker/intermediate_designs
+  design_dir: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs
   output_dir: ${output}
   skip_existing: false
   skip_existing_kind: inverse_fold
@@ -41,7 +41,7 @@ trainer:
   devices: 1
   precision: 32
 name: if_full
-output: workbench/adc_brentuximab_linker/intermediate_designs_inverse_folded
+output: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded
 checkpoint: /home/anoroozi/.cache/huggingface/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_ifold.ckpt
 matmul_precision: null
 recycling_steps: 3

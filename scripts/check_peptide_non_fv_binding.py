@@ -157,12 +157,11 @@ def main() -> int:
     print(f"Unique Fv residues in contact: {len(seen_fv_residues)}")
     print(f"Unique non-Fv residues in contact: {len(seen_non_fv_residues)}")
 
-    if non_fv_contacts > 0:
-        print("\nPASS: peptide contacts non-Fv antibody residues.")
+    if non_fv_contacts == 0:
+        print("\nPASS: peptide contacts are confined to Fv (zero non-Fv contacts).")
         return 0
 
-    print("\nFAIL: no peptide contacts to non-Fv antibody residues were found.")
-    print("      Contacts are only in Fv (or no antibody contact at all).")
+    print("\nFAIL: peptide contacts non-Fv antibody residues.")
     return 1
 
 

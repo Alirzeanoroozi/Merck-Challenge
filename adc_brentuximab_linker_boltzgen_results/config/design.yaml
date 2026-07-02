@@ -10,7 +10,7 @@ data:
       _target_: boltzgen.data.feature.featurizer.Featurizer
     moldir: /home/anoroozi/.cache/huggingface/hub/datasets--boltzgen--inference-data/snapshots/c3d36fd276e9caf098c75d4113c6d5eb320b1a4c/mols.zip
     yaml_path:
-    - example/adc_brentuximab_linker/brentuximab_linker.yaml
+    - /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/brentuximab_linker.yaml
     output_dir: ${output}
     diffusion_samples: ${diffusion_samples}
     backbone_only: false
@@ -19,7 +19,7 @@ data:
     disulfide_prob: 1.0
     disulfide_on: true
     skip_existing: false
-    multiplicity: 2
+    multiplicity: 50
   batch_size: 1
   num_workers: 1
   pin_memory: true
@@ -36,7 +36,7 @@ trainer:
   devices: 1
   precision: bf16-mixed
 name: null
-output: workbench/adc_brentuximab_linker/intermediate_designs
+output: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs
 checkpoint: /home/anoroozi/.cache/huggingface/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_diverse.ckpt
 matmul_precision: high
 recycling_steps: 3

@@ -38,7 +38,22 @@ See [scripts/requirements-adflip.txt](scripts/requirements-adflip.txt) for ADFLI
 
 ## Quick start
 
-### 1. BoltzGen — design linker peptides
+Run the full pipeline (BoltzGen → curation → Fc filter → ADFLIP → Boltz protease validation → peptide properties):
+
+```bash
+# From Merck/ directory; requires GPU and sibling ADFLIP clone
+python main.py --num-designs 50 --budget 10
+```
+
+Resume from a later stage (e.g., after BoltzGen finishes):
+
+```bash
+python main.py --skip-boltzgen --from-stage curate --budget 10
+```
+
+### Manual steps (individual tools)
+
+#### 1. BoltzGen — design linker peptides
 
 ```bash
 # From Merck/ directory; YAML spec is in adc_brentuximab_linker_boltzgen_results/
@@ -109,6 +124,7 @@ Raw run artifacts remain in `adc_brentuximab_linker_boltzgen_results/` and `prot
 
 | Script | Description |
 |--------|-------------|
+| `main.py` | End-to-end pipeline orchestrator |
 | `scripts/check_peptide_non_fv_binding.py` | Fc / non-Fv contact filter |
 | `scripts/run_adflip_linker_peptides.py` | ADFLIP inverse folding on linker peptides |
 | `scripts/peptide_property.py` | Physicochemical property table (BioPython) |

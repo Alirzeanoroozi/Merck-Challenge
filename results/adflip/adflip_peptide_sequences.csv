@@ -1,3 +1,11 @@
 structure,native_sequence,adflip_sequence,recovery_overall,num_peptide_residues
-rank1_brentuximab_linker_1.cif,AAA,GGG,0.0000,3
-rank2_brentuximab_linker_0.cif,MLEEE,EPAEE,0.4000,5
+rank1_brentuximab_linker_39.cif,MR,GG,0.0000,2
+rank2_brentuximab_linker_40.cif,MHH,SDD,0.0000,3
+rank3_brentuximab_linker_00.cif,MSPPA,LAPLL,0.2000,5
+rank4_brentuximab_linker_09.cif,GSPP,GGPP,0.7500,4
+rank5_brentuximab_linker_22.cif,MSPPT,MGPDD,0.4000,5
+rank6_brentuximab_linker_07.cif,MSPIIV,GGPHHH,0.1667,6
+rank7_brentuximab_linker_41.cif,MGPLS,GPPEV,0.2000,5
+rank8_brentuximab_linker_14.cif,MRPE,GLPP,0.2500,4
+rank9_brentuximab_linker_46.cif,ASPTFS,PPPPPF,0.1667,6
+rank10_brentuximab_linker_0.cif,GSKAP,GGPPP,0.4000,5

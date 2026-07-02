@@ -1,0 +1,11 @@
+rank,sequence,structure,iptm,pae,rmsd,liability,num_filters_passed,fc_pass,fv_contacts,non_fv_contacts,adflip_sequence,adflip_recovery,boltz_confidence,boltz_ptm,boltz_iptm,boltz_plddt
+1,MR,rank1_brentuximab_linker_39.cif,0.46,8.19,1.29,"MetOx(pos1,sev5)",9,True,9,0,GG,0.0000,0.667,0.847,0.321,0.753
+2,MHH,rank2_brentuximab_linker_40.cif,0.437,8.39,1.47,"MetOx(pos1,sev5)",9,True,11,0,SDD,0.0000,0.703,0.947,0.598,0.729
+3,MSPPA,rank3_brentuximab_linker_00.cif,0.396,9.53,0.73,"MetOx(pos1,sev5)",9,True,15,0,LAPLL,0.2000,0.686,0.87,0.478,0.738
+4,GSPP,rank4_brentuximab_linker_09.cif,0.406,9.55,1.53,,9,True,8,0,GGPP,0.7500,0.694,0.959,0.513,0.74
+5,MSPPT,rank5_brentuximab_linker_22.cif,0.396,9.75,0.77,"MetOx(pos1,sev5)",9,True,17,0,MGPDD,0.4000,0.676,0.847,0.363,0.755
+6,MSPIIV,rank6_brentuximab_linker_07.cif,0.385,9.44,1.61,"MetOx(pos1,sev5); HydroPatch(pos4,sev5)",9,True,11,0,GGPHHH,0.1667,0.742,0.859,0.743,0.742
+7,MGPLS,rank7_brentuximab_linker_41.cif,0.375,10.21,1.69,"MetOx(pos1,sev5)",9,True,14,0,GPPEV,0.2000,0.697,0.958,0.583,0.725
+8,MRPE,rank8_brentuximab_linker_14.cif,0.418,9.35,1.37,"ProtTryp(pos2,sev10); MetOx(pos1,sev5)",9,True,9,0,GLPP,0.2500,0.758,0.924,0.77,0.755
+9,ASPTFS,rank9_brentuximab_linker_46.cif,0.375,10.76,1.85,"DPP4(pos1,sev5)",9,True,10,0,PPPPPF,0.1667,0.744,0.878,0.724,0.749
+10,GSKAP,rank10_brentuximab_linker_0.cif,0.373,10.41,1.35,"ProtTryp(pos3,sev10)",9,True,8,0,GGPPP,0.4000,0.724,0.911,0.602,0.754

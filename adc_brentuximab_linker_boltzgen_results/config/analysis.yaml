@@ -1,6 +1,6 @@
 _target_: boltzgen.task.analyze.analyze.Analyze
 name: analyze
-design_dir: workbench/adc_brentuximab_linker/intermediate_designs_inverse_folded
+design_dir: /home/anoroozi/Github/Merck/adc_brentuximab_linker_boltzgen_results/intermediate_designs_inverse_folded
 debug: false
 num_processes: 32
 affinity_metrics: false
