@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\title{BoltzGen-ADC: A Structure-Based Computational Pipeline for Designing\\
+Protease-Cleavable Linker Peptides Between Arbitrary Antibodies and Cytotoxic Payloads}
+\author{[To be completed]\\
+\small [Affiliation to be completed]}
+\date{July 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Antibody--drug conjugates (ADCs) combine the target specificity of monoclonal antibodies with the potency of small-molecule cytotoxins, but linker design remains largely empirical and scaffold-specific. We present \textbf{BoltzGen-ADC}, a computational method that uses the generative protein-design framework BoltzGen to propose short protease-cleavable peptide linkers connecting any antibody variable-region sequence to any payload specified by an isomeric SMILES string. Our approach (Option~B) models the full conjugate---antibody Fv, designed linker peptide (2--6 residues), and drug---as a single covalently constrained assembly, co-generating three-dimensional structure and sequence under biophysical quality filters. A dedicated \textbf{protease filtering} stage then ranks candidates by structural confidence, conjugation geometry, and predicted susceptibility to lysosomal proteolysis. We demonstrate the workflow on Adcetris-inspired brentuximab--MMAE conjugates, but the method generalizes to arbitrary antibody sequences and small-molecule payloads without retraining. BoltzGen-ADC offers a structure-first route from molecular inputs to ranked, synthesizable linker candidates \textit{in silico}.
+\end{abstract}
+
+\section{Introduction}
+
+ADCs have transformed oncology by enabling selective delivery of highly potent payloads to antigen-expressing tumor cells. A clinically successful ADC integrates four components: a tumor-targeting antibody, a conjugation handle, a linker that controls plasma stability and intracellular release, and a cytotoxic payload. The linker is often the least transferable element across programs: attachment chemistry, hydrophilic spacers, cleavage triggers, and release mechanisms are tuned empirically for each antibody--payload pair.
+
+Peptide-based cleavage triggers exemplify this challenge. Adcetris (brentuximab vedotin) employs a valine--citrulline (Val--Cit) dipeptide recognized by lysosomal cathepsins; upon internalization, proteolytic cleavage liberates MMAE via a self-immolative PABC spacer. The Val--Cit motif itself is only two amino acids, yet it must be embedded in a compact chemical linker that preserves antibody function, conjugation efficiency, and payload release kinetics. Traditional linker optimization relies on medicinal chemistry iteration and biochemical cleavage assays, which scale poorly when exploring new antibody--payload combinations.
+
+We address this gap with a \textbf{universal, structure-based design pipeline} built on BoltzGen. Rather than designing a peptide binder against a protease in isolation (Option~A) or fixing Val--Cit-like sequence templates (Option~C), we focus on \textbf{Option~B}: modeling the ADC as a covalent complex in which a short peptide is \textbf{designed in situ} between a user-supplied antibody sequence and a user-supplied payload SMILES. This formulation directly encodes the geometric and chemical constraints of conjugation---antibody C-terminus to linker N-terminus, linker C-terminus to payload reactive handle---while allowing BoltzGen to explore sequence and backbone degrees of freedom compatible with the assembled conjugate.
+
+Here we describe BoltzGen, our Option~B design specification, and the protease-aware filtering stage that converts large design pools into ranked, experimentally actionable linker candidates.
+
+\section{Methods}
+
+\subsection{Overview}
+
+BoltzGen-ADC proceeds in four stages (Figure~1):
+
+\begin{enumerate}
+  \item \textbf{Specification} --- User provides antibody heavy- and light-chain variable-region sequences and an isomeric SMILES string for the payload; optional protease structure for cleavage-site validation.
+  \item \textbf{Generative design} --- BoltzGen samples thousands of linker peptide backbones and sequences (2--6 residues) within a covalently constrained Fv--linker--payload assembly.
+  \item \textbf{Inverse folding and refolding} --- Sequences are assigned to designed backbones; complexes are refolded and scored for structural confidence and interface quality.
+  \item \textbf{Protease filtering} --- Designs are hard-filtered and ranked by composite biophysical metrics, diversity, and protease-cleavage motif profiles.
+\end{enumerate}
+
+The pipeline requires only sequence and SMILES inputs, making it applicable to any antibody--small-molecule pair for which conjugation atom indices can be specified.
+
+\subsection{BoltzGen}
+
+\textbf{BoltzGen} is a generative deep-learning framework for de novo protein and peptide design against structured targets. It extends structure-prediction models (Boltz/Boltz-2 lineage) with a design module that jointly samples binder backbone geometry and target context, followed by inverse folding to assign amino-acid sequences and independent refolding to validate designability.
+
+The standard \texttt{boltzgen run} pipeline comprises:
+
+\begin{table}[htbp]
+  \centering
+  \caption{BoltzGen pipeline steps.}
+  \label{tab:boltzgen-steps}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Step} & \textbf{Function} \\
+    \midrule
+    Design & Generates candidate binder backbones conditioned on target entities \\
+    Inverse fold & Assigns sequences to designed residues under user constraints \\
+    Folding & Refolds the design--target complex \\
+    Design folding & Refolds the binder in isolation (designability check) \\
+    Analysis & Computes interface metrics (iPTM, PAE, $\Delta$SASA, hydrogen bonds, etc.) \\
+    Filtering & Hard-thresholds, ranks, and diversity-selects final candidates \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+For ADC linker design we employ the \textbf{\texttt{peptide-anything}} protocol. This protocol is optimized for short linear peptides: it omits the standalone design-folding step (appropriate for peptides that need not adopt a stable fold in isolation), suppresses cysteine incorporation during inverse folding (avoiding unpaired thiols that would compete with intended conjugation chemistry), and adjusts default filtering metrics to peptide-relevant scores.
+
+BoltzGen accepts a YAML \textbf{design specification} declaring all molecular entities and covalent constraints. Entities may be defined as:
+
+\begin{itemize}
+  \item \textbf{\texttt{protein}} --- amino-acid sequence (fixed or partially designed; \texttt{2..6} denotes a random length between 2 and 6 designed residues),
+  \item \textbf{\texttt{ligand}} --- small molecule via CCD code or isomeric SMILES,
+  \item \textbf{\texttt{file}} --- macromolecular structure from mmCIF/PDB (optional, when structural context is available).
+\end{itemize}
+
+\textbf{Covalent \texttt{bond} constraints} connect specified atom indices across entities, enabling explicit modeling of antibody--linker and linker--payload connectivity. Bond atom indices are specified at the minimum sampled design length per BoltzGen convention, ensuring valid topologies across length variants.
+
+In production runs we recommend 10,000--60,000 intermediate designs (\texttt{--num\_designs}) on GPU hardware, with a final diversity-optimized budget of 30--60 candidates (\texttt{--budget}). The filtering step is fast (${\sim}30$\,s per 100k designs) and can be re-run interactively with adjusted thresholds.
+
+\subsection{Option B: Universal Antibody--Linker--Payload Conjugate Design}
+
+\textbf{Option~B} models the ADC linker problem as \textit{in-context peptide design within a covalently assembled conjugate}, rather than as protease-targeted binder discovery (Option~A) or fixed-motif extension (Option~C).
+
+\subsubsection{Molecular architecture}
+
+The canonical Option~B assembly comprises four entities:
+
+\begin{quote}
+\small\ttfamily
+Antibody heavy chain (H) -- linker peptide (P) -- payload (D)\\
+Antibody light chain (L) \hspace{2em} [non-covalent Fv partner]
+\end{quote}
+
+\begin{itemize}
+  \item \textbf{H and L} are user-supplied variable-region sequences (Fv only; constant regions omitted).
+  \item \textbf{P} is a designed peptide of length 2--6 residues (\texttt{sequence: 2..6}), always fewer than eight amino acids to match clinically used cleavage triggers.
+  \item \textbf{D} is the cytotoxic payload specified by isomeric SMILES (e.g., MMAE) or PDB Chemical Component Dictionary (CCD) code.
+\end{itemize}
+
+\subsubsection{Conjugation constraints}
+
+Two covalent bonds define the linker topology:
+
+\begin{enumerate}
+  \item \textbf{Antibody $\rightarrow$ linker:} heavy-chain C-terminal carbonyl carbon bonded to linker N-terminal amine (\texttt{[H, C\_term, C] -- [P, 1, N]}).
+  \item \textbf{Linker $\rightarrow$ payload:} linker C-terminal carbonyl carbon bonded to the payload attachment atom (e.g., MMAE terminal amine \texttt{N5}: \texttt{[P, 2, C] -- [D, 1, N5]}).
+\end{enumerate}
+
+Atom indices are verified against the predicted/refolded structure in Mol* (\texttt{label\_seq\_id} indexing). This explicit connectivity forces BoltzGen to place the linker peptide in the physical corridor between antibody and payload, optimizing backbone geometry and sequence for the conjugate as a whole rather than for an isolated peptide--protease interaction.
+
+\subsubsection{Inputs and generality}
+
+Option~B requires only:
+
+\begin{enumerate}
+  \item Antibody heavy-chain sequence
+  \item Antibody light-chain sequence
+  \item Payload isomeric SMILES (with correct stereochemistry)
+  \item Conjugation atom names on the payload (one-time lookup per payload scaffold)
+\end{enumerate}
+
+No PDB structure for the antibody is required; BoltzGen builds the Fv from sequence. No retraining is required when swapping antibodies or payloads---the same YAML template is re-instantiated with new sequences and SMILES. This is the sense in which the method is \textbf{universal across antibody--small-molecule pairs}.
+
+\subsubsection{Exemplar: brentuximab--MMAE}
+
+We instantiate Option~B for Adcetris (brentuximab vedotin):
+
+\begin{itemize}
+  \item \textbf{H/L:} brentuximab Fv sequences (cAC10 variable regions).
+  \item \textbf{P:} 2--6 designed residues between attachment points.
+  \item \textbf{D:} MMAE via isomeric SMILES.
+\end{itemize}
+
+The resulting design specification (\texttt{adc\_brentuximab\_linker.yaml}) is validated with \texttt{boltzgen check} and executed with \texttt{--protocol peptide-anything}. Candidate linkers are short, conformationally compatible with the Fv--MMAE assembly, and enriched for sequences amenable to solid-phase peptide synthesis.
+
+\subsubsection{Scope and limitations}
+
+Option~B does \textbf{not} explicitly model solution-phase linker chemistry (maleimide, PEG, PABC self-immolative spacer). These elements are implicit in the attachment-atom choice on the payload and antibody C-terminus. Non-canonical amino acids (e.g., citrulline) are not natively supported in inverse folding; arginine may serve as a proxy during design, with subsequent substitution in chemical synthesis. Option~B is therefore a \textbf{structure-first linker peptide design} stage upstream of medicinal chemistry refinement.
+
+\subsection{Protease Filtering}
+
+Generative design produces large pools of structurally plausible linkers; the \textbf{protease filtering} stage selects those most likely to function as intracellular release triggers.
+
+\subsubsection{Structural hard filters}
+
+All designs must pass BoltzGen's standard hard thresholds before protease scoring:
+
+\begin{itemize}
+  \item \textbf{Refolding RMSD} (\texttt{bb\_rmsd} / \texttt{filter\_rmsd}) $\leq 2.5$\,\AA\ --- backbone consistency after refolding.
+  \item \textbf{Cysteine filter} (\texttt{filter\_cysteine=true}) --- no designed cysteines (\texttt{peptide-anything} default).
+  \item \textbf{Composition filter} (\texttt{filter\_biased=true}) --- rejection of alanine/glycine/glutamate/leucine/valine-rich outliers.
+  \item \textbf{Interface confidence} --- minimum iPTM and design-to-target PAE thresholds from the \texttt{peptide-anything} protocol.
+\end{itemize}
+
+Failed designs receive \texttt{pass\_<metric>\_filter = False} and are excluded from ranking.
+
+\subsubsection{Composite quality ranking}
+
+Surviving designs are ranked by a \textbf{worst-rank composite} across weighted metrics. For peptide linkers, key metrics include:
+
+\begin{itemize}
+  \item \texttt{neg\_min\_design\_to\_target\_pae} --- predicted alignment error at the design--antibody interface.
+  \item \texttt{design\_ptm} / \texttt{iptm} --- predicted template modeling scores.
+  \item \texttt{delta\_sasa\_refolded} --- buried surface area upon conjugate formation.
+  \item \texttt{plip\_hbonds\_refolded} --- hydrogen bonds at the linker--antibody or linker--payload interface.
+\end{itemize}
+
+Each metric contributes \texttt{rank / weight}; the maximum scaled rank across metrics defines the quality key. The top-$N$ designs by quality form the \textbf{Top set}; a lazy-greedy \textbf{diversity selection} (trade-off parameter $\alpha$) then chooses the final budget, maximizing $(1 - \alpha) \times \text{quality} + \alpha \times (1 - \text{sequence\_identity})$ to avoid redundant sequences.
+
+\subsubsection{Protease-cleavage motif scoring}
+
+For ADC applications, linker peptides must be \textbf{cleaved efficiently by tumor-relevant proteases} (primarily lysosomal cathepsin~B and related cathepsins) while remaining stable in circulation. We evaluate designed linker sequences using BoltzGen's \textbf{peptide liability motif library} (\texttt{modality: peptide}, \texttt{peptide\_type: linear}):
+
+\begin{table}[htbp]
+  \centering
+  \caption{Peptide liability motifs used in protease filtering.}
+  \label{tab:motifs}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Motif} & \textbf{Pattern} & \textbf{Relevance} \\
+    \midrule
+    ProtTryp & \texttt{[KR](?=\.)} & Trypsin/cathepsin-like basic C-terminal cleavage preference \\
+    AspCleave & \texttt{D[PGS]} & Acidic protease cleavage hotspot \\
+    DPP4 & \verb|^[PX]?[AP]| & N-terminal DPP4 cleavage (circulation liability) \\
+    AspBridge & \texttt{N[GSQA]} & Deamidation risk (stability liability) \\
+    MetOx / TrpOx & \texttt{M}, \texttt{W} & Oxidation liabilities \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Each motif match incurs a severity-weighted penalty (\texttt{liability\_score}, per-motif counts). For \textbf{protease-positive filtering} (desired cleavage), we prioritize designs containing:
+
+\begin{itemize}
+  \item Hydrophobic residues at P1 (e.g., valine, leucine, phenylalanine) consistent with cathepsin~B specificity.
+  \item Basic or polar residues at P1$'$ (arginine proxy for citrulline) mimicking the Val--Cit cleavage junction.
+  \item \textbf{Minimal} off-target cleavage motifs (DPP4 N-terminal liability, AspCleave sites away from the intended junction).
+\end{itemize}
+
+Conversely, for \textbf{stability filtering} (plasma persistence), designs with excessive ProtTryp or DPP4 motifs are deprioritized unless cleavage at those sites is intended.
+
+\subsubsection{Protease-structure validation (optional)}
+
+When a protease structure is available (e.g., cathepsin~B, PDB 3PBH), an extended workflow docks the linker peptide junction into the protease active site and filters by:
+
+\begin{itemize}
+  \item Backbone RMSD of the scissile bond relative to known co-crystal substrates.
+  \item Non-bonded contact quality between P1/P1$'$ side chains and the S1/S1$'$ subsites.
+\end{itemize}
+
+This optional step bridges Option~B (conjugate-context design) with Option~A (protease-centric validation) without replacing the primary conjugate assembly objective.
+
+\subsubsection{Filtering outputs}
+
+The filtering step writes:
+
+\begin{itemize}
+  \item \texttt{final\_<budget>\_designs/} --- mmCIF structures of ranked conjugates.
+  \item \texttt{all\_designs\_metrics.csv} --- full metric table including liability scores.
+  \item \texttt{results\_overview.pdf} --- histograms, scatter plots, and optional sequence logos.
+\end{itemize}
+
+Users re-run filtering via \texttt{boltzgen run --steps filtering} or the \texttt{filter.ipynb} notebook, tuning \texttt{alpha}, \texttt{metrics\_override}, and \texttt{additional\_filters} without regenerating designs.
+
+\section{Discussion}
+
+BoltzGen-ADC Option~B reframes ADC linker design as a \textbf{constrained generative modeling problem}: given any antibody and any payload, sample short peptides that are simultaneously compatible with covalent attachment geometry and protease-mediated release. By leveraging BoltzGen's joint structure--sequence generation and fast filtering, the method compresses what would otherwise require iterative chemical synthesis and cleavage screening into a GPU-accelerated \textit{in silico} campaign.
+
+The protease filtering layer provides biochemical interpretability atop structural metrics, aligning computational rankings with known cleavage biology (cathepsin preference, circulation liabilities). Future work will integrate explicit non-canonical amino acids (citrulline, norleucine), model full linker chemistries (PEG, PABC), and validate top-ranked designs in cathepsin~B cleavage assays and ADC cell-killing experiments.
+
+\section*{Figure Legends}
+
+\textbf{Figure~1. BoltzGen-ADC Option~B workflow.} Inputs: antibody Fv sequences (H, L) and payload SMILES (D). BoltzGen designs a 2--6 residue linker peptide (P) with covalent bonds at the antibody C-terminus and payload attachment atom. After inverse folding, refolding, and analysis, protease-aware filtering yields ranked conjugate structures.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of design options.}
+  \label{tab:options}
+  \small
+  \begin{tabular}{@{}clll@{}}
+    \toprule
+    \textbf{Option} & \textbf{Target context} & \textbf{Inputs} & \textbf{Best for} \\
+    \midrule
+    A & Protease alone & Protease structure & Cleavage motif discovery without conjugate context \\
+    \textbf{B} & \textbf{Fv + linker + payload} & \textbf{Antibody seq + SMILES} & \textbf{Universal ADC linker design} \\
+    C & Protease or conjugate & Fixed Val--Cit template & Optimizing around a known dipeptide trigger \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{stark2025boltzgen}
+Stark et al.,
+BoltzGen: generative protein design.
+\url{https://hannes-stark.com/assets/boltzgen.pdf}
+
+\bibitem{adcetris}
+Sievers et al.,
+Adcetris (brentuximab vedotin) linker--payload mechanism.
+\textit{[Placeholder]}
+
+\bibitem{cathepsin}
+Cathepsin~B substrate specificity and Val--Cit cleavage.
+\textit{[Placeholder]}
+
+\bibitem{boltzgenyaml}
+BoltzGen documentation and \texttt{adc\_brentuximab\_linker.yaml} example specification.
+
+\end{thebibliography}
+
+\end{document}

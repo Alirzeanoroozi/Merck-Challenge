@@ -1,0 +1,49 @@
+# ADC-inspired design: brentuximab Fv + designed linker peptide (<8 aa) + MMAE payload
+#
+# Architecture:  Antibody (H/L) — linker peptide (P) — MMAE (D)
+#
+# Bond specs use minimum sampled peptide length (2 residues) per BoltzGen convention.
+#   H C-terminus  →  peptide N-terminus
+#   peptide C-terminus  →  MMAE N5 (terminal amine on payload)
+#
+# Validate:
+#   boltzgen check example/adc_brentuximab_linker/brentuximab_linker.yaml
+#
+# Run:
+#   boltzgen run example/adc_brentuximab_linker/brentuximab_linker.yaml \
+#     --output workbench/adc_brentuximab_linker \
+#     --protocol peptide-anything \
+#     --num_designs 50 \
+#     --budget 10
+
+entities:
+  # Brentuximab (Adcetris) heavy-chain Fv — cAC10 / brentuximab variable region
+  - protein:
+      id: H
+      sequence: QIQLQQSGPEVVKPGASVKISCKASGYTFTDYYITWVKQKPGQGLEWIGWIYPGSGNTKYNEKFKGKATLTVDTSSSTAFMQLSSLTSEDTAVYFCANYGNYWFAYWGQGTQVTVSA
+
+  # Brentuximab light-chain Fv
+  - protein:
+      id: L
+      sequence: DIVLTQSPASLAVSLGQRATISCKASQSVDFDGDSYMNWYQQKPGQPPKVLIYAASNLESGIPARFSGSGSGTDFTLNIHPVEEEDAATYYCQQSNEDPWTFGGGTKLEIK
+
+  # Designed protease-cleavable linker peptide (2–6 residues, always < 8)
+  - protein:
+      id: P
+      sequence: 2..6
+
+  # MMAE (monomethyl auristatin E) payload via isomeric SMILES
+  - ligand:
+      id: D
+      smiles: "CC[C@H](C)[C@@H]([C@@H](CC(=O)N1CCC[C@H]1[C@@H]([C@@H](C)C(=O)N[C@H](C)[C@H](C2=CC=CC=C2)O)OC)OC)N(C)C(=O)[C@H](C(C)C)NC(=O)[C@H](C(C)C)NC"
+
+constraints:
+  # Antibody heavy-chain C-terminus → linker peptide N-terminus
+  - bond:
+      atom1: [H, 117, C]
+      atom2: [P, 1, N]
+
+  # Linker peptide C-terminus → MMAE terminal amine (N5)
+  - bond:
+      atom1: [P, 2, C]
+      atom2: [D, 1, N5]
