@@ -1,0 +1,3 @@
+structure,native_sequence,adflip_sequence,recovery_overall,num_peptide_residues
+rank1_brentuximab_linker_1.cif,AAA,GGG,0.0000,3
+rank2_brentuximab_linker_0.cif,MLEEE,EPAEE,0.4000,5

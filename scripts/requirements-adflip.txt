@@ -1,0 +1,10 @@
+# ADFLIP runner dependencies (Merck/scripts/run_adflip_linker_peptides.py)
+# Install PyG wheels matching your torch build first, e.g.:
+#   pip install pyg-lib -f https://data.pyg.org/whl/torch-2.12.0+cu130.html
+#
+# Then install ADFLIP core deps (see ../ADFLIP/requirements.txt):
+prody>=2.6.1
+ema-pytorch>=0.4.8
+lightning
+torchmetrics
+biopython>=1.84
